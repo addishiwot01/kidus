@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidus Berhanu - TEO</title>
+    
+    <!-- Open Graph Metadata --><meta property="og:title" content="Kidus Berhanu - TEO" />
+    <meta property="og:description" content="Digital Business Card for Kidus Berhanu, CEO of TEO." />
+    <meta property="og:image" content="https://i.ibb.co/xq9xz3Gj/6019227104786369529.jpg" /> 
+    <meta property="og:url" content="YOUR_DEPLOYED_URL_HERE" /> 
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind CSS, Lucide Icons, Font Awesome, html2canvas --><script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Keyframes for the subtle pulse effect on primary buttons */
+        @keyframes pulse-action {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); }
+        }
+        .action-button-pulse {
+            animation: pulse-action 2s ease-in-out infinite;
+        }
+
+        /* Button Hover/Shadow Effects */
+        .contact-btn {
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- LIGHT THEME ADJUSTMENTS --- */
+        .header-background {
+            background-color: #4D4D4D; /* Custom Dark Gray header */ 
+            /* Golden accent color applied to the bottom border - 10PX */
+            border-bottom: 10px solid #f59e0b; 
+            position: relative; 
+            overflow: hidden; 
+            z-index: 1; 
+        }
+
+        /* Social Icon Colors (Keep as they provide brand color) */
+        .icon-facebook { background-color: #1877F2; color: white; }
+        .icon-linkedin { background-color: #0A66C2; color: white; }
+        .icon-telegram { background-color: #26A5E4; color: white; }
+        .icon-whatsapp { background-color: #25D366; color: white; } 
+        .icon-instagram { 
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #405ded 90%);
+            color: white; 
+        } 
+        .icon-facebook:hover { background-color: #166EDF; }
+        .icon-linkedin:hover { background-color: #004D99; }
+        .icon-telegram:hover { background-color: #1B88B9; }
+        .icon-whatsapp:hover { background-color: #1DA851; }
+        .icon-instagram:hover { 
+            background: radial-gradient(circle at 30% 107%, #ffe082 0%, #ffe082 5%, #ff4d3d 45%, #c01e8c 60%, #3a4ee0 90%);
+        }
+        /* ------------------------------- */
+
+        /* html2canvas capture fixes to ensure clean image output */
+        .is-capturing * {
+            transition: none !important;
+            animation: none !important;
+        }
+        #id-card-content.is-capturing {
+            transform: none !important; 
+            position: relative !important; 
+        }
+        .is-capturing .header-background {
+            position: absolute !important;
+            transform: none !important;
+        }
+        .profile-container {
+            z-index: 20;
+            position: relative;
+        }
+
+        /* Styles for the solid background logo - centered in the increased header size */
+        .blurry-background-logo {
+            position: absolute;
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            width: 90%; /* Decreased size */
+            height: 90%; /* Decreased size */
+            object-fit: contain; /* Changed back to contain to ensure full logo is visible */
+            opacity: 1; 
+            z-index: 0; 
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 py-8 bg-gray-100"> <!-- Changed body to light gray background --><!-- Message Box for Feedback (Success/Download Status) --><div id="messageBox" class="fixed top-4 left-1/2 -translate-x-1/2 p-3 bg-gray-100 text-gray-700 rounded-lg text-sm text-center hidden z-50 transition-all duration-300 shadow-xl">
+        Action completed.
+    </div>
+
+    <div id="id-card-content" 
+        class="bg-white max-w-sm w-full mx-auto p-4 md:p-6 rounded-3xl 
+             border-2 border-gray-200 
+             shadow-[0_15px_30px_-5px_rgba(0,0,0,0.3)] 
+             transform transition-transform duration-500 hover:scale-[1.01] 
+             relative overflow-hidden">
+        
+        <!-- Header Background (Custom Dark Gray) --><div class="header-background absolute top-0 left-0 right-0 h-96 rounded-t-3xl border-b-8 border-amber-500">
+            <!-- Solid, Centered Background Logo --><img src="https://i.ibb.co/Y4XwfGHX/6007969239589310644.png" alt="TEO Company Logo" class="blurry-background-logo">
+        </div>
+
+        <div class="relative z-10 text-gray-800"> <!-- Main text color set to dark --><!-- Content Padding --><div class="text-center mb-6 pt-72"> 
+                <!-- Profile Picture Container --><div class="relative w-48 h-48 mx-auto rounded-full border-8 border-white shadow-xl overflow-hidden profile-container">
+                    <img 
+                        id="profilePicture" 
+                        src="https://i.ibb.co/xq9xz3Gj/6019227104786369529.jpg" 
+                        alt="Kidus Berhanu Profile Picture" 
+                        class="w-full h-full rounded-full object-cover"
+                        onerror="this.onerror=null; this.src='https://placehold.co/192x192/3b82f6/ffffff?text=KIDUS';">
+                </div>
+                
+                <h1 id="contactName" class="text-2xl font-extrabold text-gray-900 mt-4">KIDUS BERHANU</h1>
+                <!-- Organization text color updated to Amber/Gold --><p id="contactOrg" class="text-xl font-semibold text-amber-600 mt-1">Self made well payed</p>
+                <p id="contactTitle" class="text-sm text-gray-500 mt-2">CEO</p>
+                <!-- Slogan Removed for New User --></div>
+
+            <!-- Primary Contact Section --><div class="space-y-3 mt-8">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 border-b border-gray-200 pb-2">Primary Contact</h2>
+                
+                <!-- Phone (Primary Golden) --><a href="tel:+251983393147" id="contactPhoneLink" class="contact-btn flex items-center justify-center p-3 bg-amber-500 text-white font-semibold rounded-lg hover:bg-amber-600">
+                    <i data-lucide="phone" class="w-5 h-5 mr-2"></i>
+                    +251 98 339 3147
+                </a>
+                
+                <!-- SMS (Secondary Light Gray) --><a href="sms:+251983393147" class="contact-btn flex items-center justify-center p-3 bg-gray-100 text-gray-800 font-semibold rounded-lg hover:bg-gray-200 border border-gray-200">
+                    <i data-lucide="message-square-text" class="w-5 h-5 mr-2"></i>
+                    Send SMS
+                </a>
+
+                <!-- Email (Secondary Light Gray) --><a href="mailto:kidusberhanu29@gmail.com" id="contactEmailLink" class="contact-btn flex items-center justify-center p-3 bg-gray-100 text-gray-800 font-semibold rounded-lg hover:bg-gray-200 border border-gray-200">
+                    <i data-lucide="mail" class="w-5 h-5 mr-2"></i>
+                    kidusberhanu29@gmail.com
+                </a>
+            </div>
+            
+            <!-- Connect Online Section --><div class="mt-6 border-t pt-6 border-gray-200">
+                <h2 class="text-lg font-bold text-gray-700 mb-3">Connect Online</h2>
+                <div class="flex flex-wrap justify-center gap-4"> 
+                    
+                    <a href="https://www.instagram.com/kidus_br?igsh=Yzgzejl2Nng0OXpx" target="_blank" id="social-instagram" class="inline-flex items-center justify-center w-12 h-12 rounded-full transition duration-300 transform hover:scale-110 shadow-lg icon-instagram" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </a>
+
+                    <a href="https://t.me/kidus1738" target="_blank" id="social-telegram" class="inline-flex items-center justify-center w-12 h-12 rounded-full transition duration-300 transform hover:scale-110 shadow-lg icon-telegram" aria-label="Telegram">
+                        <i class="fa-brands fa-telegram text-3xl"></i>
+                    </a>
+                    
+                    <a href="https://wa.me/251983393147" target="_blank" id="social-whatsapp" class="inline-flex items-center justify-center w-12 h-12 rounded-full transition duration-300 transform hover:scale-110 shadow-lg icon-whatsapp" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    </a>
+                    
+                    <!-- Generic Link Placeholders (Facebook and LinkedIn) --><a href="#" target="_blank" id="social-facebook" class="inline-flex items-center justify-center w-12 h-12 rounded-full transition duration-300 transform hover:scale-110 shadow-lg icon-facebook opacity-50" aria-label="Facebook (Placeholder)">
+                        <i class="fa-brands fa-facebook text-3xl"></i>
+                    </a>
+                    <a href="#" target="_blank" id="social-linkedin" class="inline-flex items-center justify-center w-12 h-12 rounded-full transition duration-300 transform hover:scale-110 shadow-lg icon-linkedin opacity-50" aria-label="LinkedIn (Placeholder)">
+                        <i class="fa-brands fa-linkedin text-3xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Download/VCF) --><div class="mt-8 space-y-3">
+                <!-- Telegram Profile Link --><a href="https://t.me/kidus1738" target="_blank"
+                    class="w-full flex items-center justify-center p-4 bg-purple-600 text-white font-bold rounded-xl shadow-xl hover:bg-purple-700 transition duration-300 focus:outline-none focus:ring-4 focus:ring-purple-300">
+                    <i class="fa-brands fa-telegram text-xl mr-2"></i>
+                    Message on Telegram
+                </a>
+
+                <!-- Download Card Image (Golden) --><button 
+                    id="downloadButton"
+                    class="w-full flex items-center justify-center p-4 bg-amber-500 text-white font-bold rounded-xl shadow-xl hover:bg-amber-600 transition duration-300 focus:outline-none focus:ring-4 focus:ring-amber-300 action-button-pulse">
+                    <i data-lucide="download" class="w-6 h-6 mr-2"></i>
+                    Download Card Image
+                </button>
+
+                <!-- Add to Contact (.vcf) (Secondary action, dark gray for contrast) --><button 
+                    id="vcfButton"
+                    class="w-full flex items-center justify-center p-4 bg-gray-700 text-white font-bold rounded-xl shadow-xl hover:bg-gray-800 transition duration-300 focus:outline-none focus:ring-4 focus:ring-gray-500 action-button-pulse">
+                    <i data-lucide="address-book" class="w-6 h-6 mr-2"></i>
+                    Add to Contact (.vcf)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        const messageBox = document.getElementById('messageBox');
+        
+        /**
+         * Shows a transient message box for user feedback.
+         * @param {string} text - The message to display.
+         */
+        function showMessage(text) {
+            messageBox.textContent = text;
+            messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+            messageBox.classList.add('bg-green-100', 'text-green-700');
+            messageBox.classList.remove('hidden');
+            setTimeout(() => messageBox.classList.add('hidden'), 4000);
+        }
+
+        // --- Download Card Image Functionality ---
+        document.getElementById('downloadButton').addEventListener('click', () => {
+            const cardElement = document.getElementById('id-card-content');
+            showMessage('Generating card image...');
+            
+            // Add capturing class to disable transitions/transforms before capture
+            cardElement.classList.add('is-capturing');
+            
+            // Short delay to ensure browser applies 'is-capturing' styles before rendering
+            setTimeout(() => {
+                html2canvas(cardElement, { 
+                    scale: 3, // High resolution capture
+                    useCORS: true, 
+                    allowTaint: true 
+                })
+                    .then(canvas => {
+                        // Remove capturing class after capture is complete
+                        cardElement.classList.remove('is-capturing');
+                        const image = canvas.toDataURL('image/png');
+                        const link = document.createElement('a');
+                        link.href = image;
+                        link.download = 'Digital_Card_Kidus_Berhanu.png';
+                        link.click();
+                        showMessage('Card downloaded successfully!');
+                    }).catch(error => {
+                        cardElement.classList.remove('is-capturing');
+                        console.error('Error generating image:', error);
+                        showMessage('Error generating image.');
+                    });
+            }, 100);
+        });
+
+        // --- VCF Contact Data ---
+        const CONTACT_DATA = {
+            name: "Kidus Berhanu",
+            organization: "Self made well payed", 
+            title: "CEO", 
+            phone: "+251983393147",
+            email: "kidusberhanu29@gmail.com", 
+            socialLinks: [
+                { type: "Instagram", url: "https://www.instagram.com/kidus_br?igsh=Yzgzejl2Nng0OXpx" }, 
+                { type: "Facebook", url: "#" }, 
+                { type: "LinkedIn", url: "#" }, 
+                { type: "Telegram", url: "https://t.me/kidus1738" }, 
+                { type: "WhatsApp", url: "https://wa.me/251983393147" } 
+            ]
+        };
+
+        /**
+         * Generates the vCard (VCF) format string.
+         * @returns {string} The vCard string.
+         */
+        function generateVCard() {
+            let vcf = `BEGIN:VCARD\r\nVERSION:3.0\r\n`;
+            // FN (Formatted Name)
+            vcf += `FN:${CONTACT_DATA.name}\r\n`;
+            // N (Name: Last;First;Middle;Prefix;Suffix) - Assuming Berhanu is the last name
+            vcf += `N:Berhanu;Kidus;;;\r\n`; 
+            vcf += `ORG:${CONTACT_DATA.organization}\r\n`;
+            vcf += `TITLE:${CONTACT_DATA.title}\r\n`;
+            // TEL (Telephone) - Add CELL type for better mobile recognition
+            vcf += `TEL;TYPE=WORK,VOICE,CELL:${CONTACT_DATA.phone}\r\n`;
+            // EMAIL
+            vcf += `EMAIL;TYPE=INTERNET,PREF:${CONTACT_DATA.email}\r\n`;
+            
+            // Add all social links in a descriptive note field
+            vcf += `NOTE:Social Media Links:\r\n`; 
+            CONTACT_DATA.socialLinks.forEach(link => {
+                // Only include real links in the VCF note
+                if (link.url !== '#') {
+                    vcf += `NOTE:${link.type}: ${link.url}\r\n`;
+                }
+            });
+            vcf += `END:VCARD\r\n`;
+            return vcf;
+        }
+
+        // --- VCF Download Listener ---
+        document.getElementById('vcfButton').addEventListener('click', () => {
+            const vcfData = generateVCard();
+            const blob = new Blob([vcfData], { type: 'text/vcard;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            // Uses the updated name from CONTACT_DATA
+            link.download = `${CONTACT_DATA.name.replace(/ /g, '_')}_Contact.vcf`; 
+            link.click();
+            showMessage('Contact card (.vcf) downloaded!');
+        });
+    </script>
+</body>
+</html>
